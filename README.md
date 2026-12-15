@@ -1,31 +1,54 @@
-# MDF-file-writer-for-LabVIEW
-本 LabVIEW 库（MdfFile.lvlib）提供了一套完整的接口，用于在 LabVIEW 环境中创建、写入和保存 MF4（Measurement Data Format 4） 格式的测量数据文件。MF4 是 ASAM（Association for Standardization of Automation and Measuring Systems）标准下的通用测量数据格式，广泛应用于汽车电子、测试测量等领域。  该库封装了底层 DLL（mdflibrary.dll），对外提供直观的数据流式编程接口，支持多通道、多数据组的灵活配置，方便用户将实时采集的信号数据高效写入标准 MF4 文件。
-主要功能
-文件生命周期管理：初始化、启动、保存、关闭，覆盖完整的文件操作流程。
+# MDF File Writer for LabVIEW
 
-灵活的数据组织结构：支持创建多个 Data Group（数据组）和 Channel（通道），适应复杂的数据层级需求。
+MDF File Writer for LabVIEW provides VIs for writing measurement data to
+ASAM MDF 4 (.mf4) files from LabVIEW. It is intended for test and
+measurement applications that need to exchange recorded data with
+MDF-compatible analysis tools.
 
-头部信息定制：可设置文件全局属性，如标题、作者、项目名称等。
+## 中文简介
 
-动态数据类型支持：通过 getMdfType.vi 获取 MF4 标准数据类型，确保写入数据的类型正确。
+本库提供可在 LabVIEW 中调用的 VI，用于组织测量数据组和通道并写出 MF4 文件。可先用模拟数据验证保存流程，再用独立读取器检查数据与时间戳，不需要采集硬件。
 
-时间戳管理：内置 ns1970.vi 辅助生成符合 MF4 标准的纳秒级时间戳。
+## Library
 
-高效写入：支持循环写入，适用于长时间数据采集场景。
+| Area | VIs |
+| --- | --- |
+| File lifecycle | MdfInit.vi, MdfStart.vi, MdfSave.vi, MdfClose.vi |
+| File metadata | MdfSetHead.vi |
+| Data groups and channels | MdfCreateDataGroup.vi, MdfCreateChannel.vi |
+| Values and helpers | MdfSetChannelValue.vi, getMdfType.vi, ns1970.vi |
 
-系统要求
-LabVIEW 版本：LabVIEW 2015 及以上（建议 64 位版本）
+Open MdfFile.lvlib to inspect the interface. The table lists files, not
+a guaranteed call sequence for every configuration.
 
-操作系统：Windows 7/10/11（64 位）
+## Setup and first check
 
-依赖 DLL：mdflibrary.dll（需放置于 data 子目录或系统路径中）
-可选硬件：无硬件依赖，纯软件库
+1. Use a Windows and LabVIEW setup that can open the VIs. Confirm matching
+   architecture and verify any required runtime and DLL dependencies.
+2. The repository includes `mdflibrary.dll`, but its exact upstream build and runtime requirements are not documented here. Verify its provenance, version, architecture and dependencies before loading it.
+3. Inspect the library's connectors. Configure an output in a writable
+   temporary folder, define a group and channels, write synthetic data,
+   and save and close the file.
+4. Reopen the result with an independent MDF reader. Verify channel names,
+   units, values, sample counts, sample intervals and the absolute start time.
 
+## Compatibility and timing
 
-如果你喜欢作者可以打赏
+The public repository does not currently include a verified compatibility
+matrix. Report the exact Windows, LabVIEW, DLL and reader versions when
+sharing a result. Verify the file-header start time separately from
+relative sample times; also note the reader's display time zone.
+
+## License
+
+See [LICENSE](LICENSE) for the project code's MIT license. The DLL and its dependencies
+must have their provenance and applicable license terms documented separately.
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for issue reports and the testing checklist.
+
+## 支持作者
+
+如果你喜欢作者可以打赏。
 <img width="821" height="963" alt="image" src="https://github.com/user-attachments/assets/4892d3f6-00cf-42eb-bdd3-7159c9d0230f" />
-
-
-
-
-
